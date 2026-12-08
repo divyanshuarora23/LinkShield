@@ -1,0 +1,15 @@
+services:
+  linkshield:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: sqlite:////data/linkshield.db
+      CORS_ORIGINS: ""
+      URLHAUS_AUTH_KEY: ${URLHAUS_AUTH_KEY:-}
+    volumes:
+      - linkshield_data:/data
+    restart: unless-stopped
+volumes:
+  linkshield_data:
