@@ -2,21 +2,22 @@ services:
   - type: web
     name: linkshield
     runtime: docker
-    plan: starter
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/health
+
     envVars:
       - key: APP_ENV
         value: production
+
       - key: DATABASE_URL
-        value: sqlite:////data/linkshield.db
+        sync: false
+
       - key: CORS_ORIGINS
         value: ""
+
       - key: RATE_LIMIT_PER_MIN
         value: "60"
+
       - key: GLOBAL_RATE_LIMIT_PER_MIN
         value: "300"
-    disk:
-      name: linkshield-data
-      mountPath: /data
-      sizeGB: 1
