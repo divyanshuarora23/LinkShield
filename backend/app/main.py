@@ -31,6 +31,7 @@ class Finding(BaseModel):
     evidence: str
     description: str
     action: str
+    source: str = "local heuristic"
 
 class Report(BaseModel):
     scan_id: str

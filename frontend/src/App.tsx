@@ -432,6 +432,7 @@ function ReportView({ report: r }: { report: Report }) {
                   )
                   .join("; ")}
               </p>
+              <p>Report generated {new Date(r.scanned_at).toLocaleString()}. A no-match result means only that URLhaus did not list the checked origin; it does not establish that the submitted URL is safe.</p>
             </div>
           </div>
         </article>
@@ -461,6 +462,7 @@ function ReportView({ report: r }: { report: Report }) {
                   <h4>{f.title}</h4>
                   <span className={"severity " + f.severity}>{f.severity}</span>
                 </div>
+                <small className="evidence-source">Evidence source: {f.source || "local heuristic"}</small>
                 <p>{f.description}</p>
                 <small>{f.evidence}</small>
                 <p className="action">{f.action}</p>

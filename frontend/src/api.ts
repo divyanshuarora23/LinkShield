@@ -8,6 +8,7 @@ export type Finding = {
   evidence: string;
   description: string;
   action: string;
+  source?: string;
 };
 export type Report = {
   scan_id: string;

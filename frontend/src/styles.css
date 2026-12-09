@@ -614,6 +614,10 @@ progress::-moz-progress-bar {
   margin-top: 6px;
   font-size: 12px;
 }
+.finding .evidence-source {
+  color: var(--muted);
+  margin-top: 4px;
+}
 .finding .action {
   color: var(--accent);
 }

@@ -5,8 +5,10 @@ Offline public suffix lists are bundled by tldextract; private suffixes included
 
 Research contribution: combining independently explainable lexical, structural, brand and optional origin reputation signals with category caps and explicit match override. Not a claim of algorithmic novelty without research validation.
 
+Findings identify their evidence source in reports: local rules are marked `local heuristic`; a positive reputation finding is attributed to URLhaus. The report timestamp is when analysis completed. Provider status remains separate from the local heuristic score; `NO_KNOWN_THREAT` is limited to the checked origin and is not a safety verdict.
+
 Run from root after installing backend requirements:
 ```bash
-python scripts/evaluate.py /path/to/held_out_urls.csv
+python scripts/evaluate.py /path/to/held_out_urls.csv --dataset-name "Name" --source "URL or citation" --collected-at YYYY-MM-DD --license "License" --task phishing --output evaluation.json
 ```
-CSV headers: url,label; 1=malicious, 0=benign. Obtain appropriately licensed, timestamped labels from sources such as URLhaus (malware) or PhishTank (phishing), plus reputable benign lists; do not assume popular domains are uniformly benign. Split by registrable domain or time before tuning and evaluating. Audit conflicting labels and duplicates. The script compares simple rules, lexical-only and multi-signal local thresholds, with precision, recall, F1, accuracy, FPR and shared extraction latency. It does not report independent baseline runtime. No dataset was provided and no accuracy or novelty superiority is asserted.
+CSV headers: `url,label`; `1`=malicious, `0`=benign. Use appropriately licensed, timestamped labels from sources such as URLhaus (malware) or PhishTank (phishing), plus reputable benign examples; do not assume popular domains are uniformly benign. Separate training/tuning and held-out data by registrable domain or time before evaluation. The tool deduplicates exact URLs, rejects conflicting duplicate labels, skips invalid URLs, and reports those counts. It records the CSV SHA-256 and supplied provenance in the JSON report. Provenance defaults to `unspecified`; fill it in for interpretable results. Metrics include class support, confusion counts, precision, recall, F1, accuracy, false-positive rate and shared extraction latency. It does not report independent baseline runtime or validate label quality. No dataset was provided and no accuracy or novelty superiority is asserted.

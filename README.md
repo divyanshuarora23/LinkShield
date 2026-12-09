@@ -405,10 +405,20 @@ The evaluation framework supports:
 - False-positive rate
 - Feature-extraction latency
 
+Run it with provenance metadata and save a machine-readable report:
+
+```bash
+python scripts/evaluate.py /path/to/held_out_urls.csv --dataset-name "Name" --source "URL or citation" --collected-at YYYY-MM-DD --license "License" --task phishing --output evaluation.json
+```
+
+CSV headers are `url,label`; use `1` for malicious and `0` for benign. The report includes class support, confusion counts, duplicate and invalid URL counts, provenance fields and the input CSV SHA-256. Exact duplicate URLs count once; conflicting duplicate labels are rejected. Use licensed, timestamped data and split by registrable domain or time before tuning and evaluation. The script cannot validate label quality, and no dataset is included.
+
 Experimental performance depends on the supplied labelled dataset.
 No benchmark accuracy is claimed without empirical validation.
 
 See [Research Methodology](docs/methodology.md) for further details.
+For a source-reviewed dataset recommendation and a local, domain-separated
+preparation workflow, see [Dataset Workflow](docs/datasets.md).
 
 ## Deployment
 

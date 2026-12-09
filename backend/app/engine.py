@@ -59,11 +59,11 @@ def analyze(raw, intelligence=None):
     p,host,ip,port,ext,domain,origin=parse(raw)
     groups={k:0 for k in CATEGORIES}
     findings=[]
-    def add(code,category,title,severity,points,condition,evidence,why,action):
+    def add(code,category,title,severity,points,condition,evidence,why,action,source="local heuristic"):
         if not condition: return
         applied=min(points,CATEGORIES[category]-groups[category])
         groups[category]+=applied
-        findings.append(dict(id=code,category=category,title=title,severity=severity,points=applied,evidence=evidence,description=why,action=action))
+        findings.append(dict(id=code,category=category,title=title,severity=severity,points=applied,evidence=evidence,description=why,action=action,source=source))
     labels=host.split(".")
     qparts=p.query.split("&") if p.query else []
     keys={unquote(x.split("=",1)[0]).lower() for x in qparts}
@@ -96,7 +96,7 @@ def analyze(raw, intelligence=None):
                 break
     intel=intelligence or [{"provider":"URLhaus","status":"NOT_CHECKED"}]
     hit=any(x["status"]=="THREAT_FOUND" for x in intel)
-    add("I01","intelligence","Known malware URL reputation match","critical",15,hit,"Provider reported a match","The checked URL representation appears in a malware intelligence database.","Do not open the link; report it to your security team.")
+    add("I01","intelligence","Known malware URL reputation match","critical",15,hit,"Provider reported a match","The checked URL representation appears in a malware intelligence database.","Do not open the link; report it to your security team.",source="URLhaus")
     score=sum(groups.values())
     # A confirmed match overrides the heuristic classification; explicitly expose adjustment.
     adjustment=max(0,75-score) if hit else 0
